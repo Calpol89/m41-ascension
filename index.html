@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M41 Ascension - A location-based fitness RPG where real-world activity builds virtual power.">
+    <title>M41: Ascension</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090d14;
+            color: #e8edf5;
+            line-height: 1.7;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 22px 8%;
+            border-bottom: 1px solid #26303e;
+            background: #0d121b;
+        }
+
+        .logo {
+            color: #d4af37;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        nav a {
+            color: #aab5c5;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 90px;
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #243449 0%,
+                    #090d14 70%
+                );
+        }
+
+        .status {
+            display: inline-block;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(80px, 15vw, 150px);
+            line-height: 1;
+            letter-spacing: 10px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            font-size: clamp(20px, 5vw, 36px);
+            letter-spacing: 8px;
+            color: #d4af37;
+            margin: 15px 0 30px;
+        }
+
+        .tagline {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .intro {
+            max-width: 650px;
+            margin: 25px auto;
+            color: #aab5c5;
+            font-size: 17px;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 65px 25px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 25px;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111925;
+            border: 1px solid #263448;
+            border-top: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 28px;
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: #aab5c5;
+            font-size: 15px;
+        }
+
+        .number {
+            color: #d4af37;
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .about {
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .about p {
+            color: #aab5c5;
+            margin-bottom: 20px;
+        }
+
+        .notice {
+            background: #111925;
+            border: 1px solid #263448;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #26303e;
+            color: #8491a3;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">M41</div>
+        <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <header class="hero">
+
+        <div class="status">IN DEVELOPMENT</div>
+
+        <h1>M41</h1>
+
+        <div class="subtitle">ASCENSION</div>
+
+        <div class="tagline">
+            TRAIN. EVOLVE. CONQUER.
+        </div>
+
+        <p class="intro">
+            Your neighbourhood is your battlefield.
+            Your training is your power.
+            Transform real-world physical activity into
+            virtual progression in a location-based
+            fitness RPG.
+        </p>
+
+    </header>
+
+    <section>
+
+        <h2>THE GAME</h2>
+
+        <div class="features">
+
+            <div class="card">
+                <div class="number">01 / PROGRESSION</div>
+                <h3>Build Your Power</h3>
+                <p>
+                    Earn experience and develop unique
+                    character attributes through real-world
+                    exercise, movement and consistency.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">02 / EXPLORATION</div>
+                <h3>Explore Your World</h3>
+                <p>
+                    Discover virtual checkpoints,
+                    hidden rewards and location-based
+                    challenges throughout your local area.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">03 / TERRITORY</div>
+                <h3>Claim Your Territory</h3>
+                <p>
+                    Compete for control of virtual
+                    territories by completing fitness
+                    challenges and exploration quests.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">04 / COMBAT</div>
+                <h3>Challenge Your Rivals</h3>
+                <p>
+                    Develop your character and compete
+                    against computer-controlled opponents
+                    and friends in simulated battles.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">05 / COMPETITION</div>
+                <h3>Enter the Tournament</h3>
+                <p>
+                    Test your progression in periodic
+                    tournaments, unlock achievements
+                    and earn virtual rewards.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">06 / ACTIVITY</div>
+                <h3>Every Movement Counts</h3>
+                <p>
+                    Planned fitness tracker integration
+                    will automatically convert eligible
+                    workouts and daily movement into
+                    in-game progression.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about">
+
+        <h2>THE ORIGIN</h2>
+
+        <p>
+            M41: Ascension is an independent fitness
+            gamification project originating in Urmston,
+            Greater Manchester, United Kingdom.
+        </p>
+
+        <p>
+            The project aims to encourage sustainable
+            physical activity, exploration, consistency
+            and friendly competition by combining
+            real-world exercise with role-playing
+            game mechanics.
+        </p>
+
+        <p>
+            Initially designed for a small community
+            of friends, M41: Ascension is intended
+            to be free to play.
+        </p>
+
+        <div class="notice">
+            <strong>Development Status</strong>
+
+            <p>
+                M41: Ascension is currently in the
+                pre-development stage. Fitness tracker
+                integrations, GPS activity verification
+                and multiplayer features are planned
+                and are not currently operational.
+                No fitness or location data is currently
+                collected by this website.
+            </p>
+
+            <p>
+                Planned Garmin integration is subject
+                to developer programme approval.
+                This project is independent and is not
+                affiliated with or endorsed by Garmin.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>M41: ASCENSION</p>
+
+        <p>
+            Independent Fitness Gaming Project |
+            Urmston, United Kingdom
+        </p>
+
+        <p>
+            <a href="privacy.html">Privacy Policy</a>
+        </p>
+
+        <p>&copy; 2026 M41: Ascension</p>
+
+    </footer>
+
+</body>
+</html>
