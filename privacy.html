@@ -205,16 +205,31 @@
     <h2>5. Garmin Integration</h2>
 
     <p>
-        The proposed application intends to integrate
-        with the Garmin Connect Developer Programme,
-        subject to Garmin approval.
+        M41: Ascension has been accepted into the Garmin Connect Developer Programme.
+        The Garmin integration is under development and is not yet collecting user fitness
+        data. When enabled, users will choose whether to connect their Garmin account
+        and authorise access to supported activity and daily activity summaries.
     </p>
 
     <p>
-        Garmin data will only be accessed following
-        appropriate user authorisation and will be
-        processed in accordance with applicable
-        Garmin developer requirements.
+        With user authorisation, M41 will use recorded workout information (such as
+        activity type, duration and timestamp) and supported daily activity summaries
+        (such as steps) to calculate individual game experience, fighter attributes,
+        and achievements, prevent duplicate credit and show the user's activity history.
+        Only data necessary for enabled gameplay features will be retained. Raw
+        health records, precise routes and sensitive metrics are not required for
+        the initial release.
+
+        Garmin user data and account linking credentials will be received and processed
+        by Supabase, which hosts the application's server-side integration and protected
+        database. Garmin is the source of the authorised data. GitHub Pages hosts the
+        public website and client code; private Garmin activity records and credentials
+        will not be placed in the GitHub repository or sent to GitHub Pages as data.
+        Personal Garmin data will not be sent to AI tools, analytics services, advertisers,
+        map services, or other integration partners in the initial release. M41 will
+        not sell Garmin data or share individual fitness data with other players.
+        Opt-in multiplayer features may display derived in-game scores, achievements
+        and competition results, not underlying Garmin activity records.
     </p>
 
     <p>
@@ -299,7 +314,7 @@
 
     <ul>
         <li>GitHub: source code and website/game hosting.</li>
-        <li>Supabase: authentication and account/game database.</li>
+        <li>Supabase: authentication, account/game database, and planned server-side processing and secure storage of authorised Garmin data.</li>
         <li>Cloudflare: application hosting and delivery.</li>
         <li>OpenStreetMap: geographical map information.</li>
         <li>Garmin: authorised fitness activity integration.</li>
