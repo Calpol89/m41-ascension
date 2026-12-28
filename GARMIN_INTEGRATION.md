@@ -20,4 +20,4 @@ Confirm approval and access to the Garmin Developer Portal. Register the applica
 6. Verify consent, unlinking, duplicate deliveries, supported activity types and a real synced workout in Garmin's authorized test environment. Update privacy disclosures before enabling live sync.
 
 ## Status
-Blocked on confirmed Garmin Developer Portal access and its current application-specific integration instructions. No Garmin service or webhook is deployed yet.
+Application submitted by the project owner; awaiting Garmin approval and access to the application-specific integration instructions. No Garmin service or webhook is deployed yet.
