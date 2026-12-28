@@ -93,7 +93,7 @@
     <h1>Privacy Policy</h1>
 
     <p>M41: Ascension</p>
-    <p>Last updated: 14 December 2026</p>
+    <p>Last updated: 28 December 2026</p>
 
     <div class="notice">
         <strong>Development Status</strong>
@@ -122,13 +122,18 @@
         through role-playing game mechanics.
     </p>
 
-    <h2>2. Current Website</h2>
+    <h2>2. Current Website and Alpha Game</h2>
 
     <p>
-        This website provides information about
-        the proposed application. It does not currently
-        offer user registration, fitness tracker
-        connections or location tracking.
+        The website includes a developing alpha game with account registration and sign-in.
+        Account information, a chosen username, character appearance, inventory,
+        game statistics and personal game saves are processed to operate the game.
+        Personal game saves include story choices, simulated CPU rival and territory
+        progress, practice results and raids. They are stored in Supabase under the
+        signed-in account and cached in the browser. Conflicting saves can be backed
+        up in the browser and downloaded by the user. Simulated territories do not
+        need GPS or physical visits. Fitness tracker connections and location
+        tracking are not currently enabled.
     </p>
 
     <p>
@@ -153,7 +158,7 @@
     </p>
 
     <ul>
-        <li>Account identifiers and email addresses.</li>
+        <li>Account identifiers and email addresses (already used for alpha accounts).</li>
         <li>Recorded exercise activities and activity types.</li>
         <li>Activity duration, distance and intensity.</li>
         <li>Daily steps and intensity minutes.</li>
@@ -278,12 +283,13 @@
     <h2>9. Third-Party Services</h2>
 
     <p>
-        Proposed technology providers include:
+        GitHub Pages and Supabase are used for the alpha game. Other listed providers
+        below are proposed and will be reviewed before their features are enabled:
     </p>
 
     <ul>
-        <li>GitHub: source code and informational website hosting.</li>
-        <li>Supabase: authentication, database and server-side processing.</li>
+        <li>GitHub: source code and website/game hosting.</li>
+        <li>Supabase: authentication and account/game database.</li>
         <li>Cloudflare: application hosting and delivery.</li>
         <li>OpenStreetMap: geographical map information.</li>
         <li>Garmin: authorised fitness activity integration.</li>
@@ -305,16 +311,11 @@
     <h2>10. Data Security</h2>
 
     <p>
-        Appropriate technical and organisational
-        security measures will be implemented
-        before personal data is collected.
-    </p>
-
-    <p>
-        These are intended to include encrypted
-        connections, restricted database access,
-        secure authentication and protection
-        of API credentials.
+        The alpha uses encrypted connections, Supabase authentication, and
+        account-scoped database access controls. Personal game saves are separated
+        from online fitness progression and rewards. Before fitness data is
+        collected, the additional security and privacy requirements for that
+        integration will be reviewed.
     </p>
 
     <p>
@@ -372,15 +373,11 @@
     <h2>14. Cookies</h2>
 
     <p>
-        This informational website does not
-        intentionally use advertising or analytics
-        cookies.
-    </p>
-
-    <p>
-        Any future use of cookies or similar
-        technologies will be disclosed before
-        implementation.
+        The website does not intentionally use advertising or analytics cookies.
+        The game uses browser storage for authentication sessions, game saves,
+        appearance preferences, and backups. Signing out does not automatically
+        remove saved game caches; clearing browser site data removes the local
+        cache but not saves already synced to the account.
     </p>
 
     <h2>15. Changes to This Policy</h2>
@@ -412,8 +409,7 @@
     </p>
 
     <p>
-        A working privacy contact address will
-        be published before user registration
+        A working privacy contact address must be published before the public launch
         or personal fitness data collection begins.
     </p>
 
