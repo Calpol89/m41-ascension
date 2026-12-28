@@ -1,7 +1,7 @@
-# M41 Garmin integration — Alpha 0.43
+# M41 Garmin integration — Alpha 0.44
 
 ## Current status
-Garmin Connect Developer Program and the M41 Ascension Starter app were approved by the provider (as confirmed by the owner). Automatic sync remains **disabled**. The OAuth account-linking foundation and callback are deployed; no real Garmin user, activity, token or data has been imported. The owner controls all credentials in their own Supabase dashboard, not in GitHub, ChatGPT or any development tool.
+Garmin Connect Developer Program and the M41 Ascension Starter app were approved by the provider (as confirmed by the owner). Automatic sync remains **disabled**. The OAuth account-linking foundation and callback are deployed; no real Garmin user, activity, token or data has been imported. The owner has confirmed the two correctly named Supabase secrets are present (values not inspected). The owner controls all credentials in their own Supabase dashboard, not in GitHub, ChatGPT or any development tool.
 
 ## Owner configuration
 1. In Garmin Developer Portal, open the M41 Ascension app's approved credentials and confirm the registered redirect URL is exactly:
@@ -20,10 +20,18 @@ Garmin Connect Developer Program and the M41 Ascension Starter app were approved
 - Service-role-only RPC and private RLS-enabled tables with no client read/write access. The disconnect action pauses imports, attempts Garmin's documented registration deletion, refreshes expired access tokens if needed, and retains pending status for retry until confirmed. Automatic provider-side deregistration and permission changes still need confirmed notification integration.
 - The OAuth callback function requires `verify_jwt=false` because Garmin's redirect has no Supabase JWT; the function explicitly authenticates POST operations and validates OAuth state for callbacks. It rejects unexpected origin and never returns token values.
 
+## Alpha 0.44: verified progression and history
+- A service-role-only RPC accepts normalized activities from a future authenticated Garmin adapter. A separate private database gate defaults off, and OAuth remains disabled. No client can grant XP, pass a player ID, or insert an activity. No webhook has been registered or deployed.
+- Resolves the linked Garmin account under the existing consent/disconnection lock; checks ACTIVITY_EXPORT, forward-only timestamps, a 14-day late-delivery window, and HMAC-deduplicated provider event IDs. First credited activities take precedence when sessions overlap; duplicate or overlapping records cannot award double XP. No provider event IDs, GPS, heart rate, or raw payload are returned to the client.
+- Preserves the prototype activity weights and level curve: 2 XP/min walking/other, 4 XP/min for gym, running, cycling, swimming and golf; full rate up to 60 minutes, quarter rate thereafter up to 180 minutes. 360 XP per UTC day and 1,800 per UTC Monday-start week. Limits are ceilings, not targets. Unknown recorded activity maps to 'other' only after the provider adapter verifies it. Caps and overlaps intentionally use first accepted delivery order; pending correction support is required before production.
+- Updates total XP, in-level XP, level, three unspent points per level, and category-specific integer stats with fractional carry in one transaction. XP and point balances are server-owned; point allocation and rank evolution are not implemented here. No automatic stamina/health/weight incentives, currency or loot from workouts yet.
+- Self-only history RPC returns up to 20 minimal game records plus today's and this week's XP. Training refresh shows verified history and refreshes online fighter stats; no manual logging. Account export/deletion and activity correction are not yet implemented; do not activate ingestion until these and the privacy contact are ready.
+- Synthetic transactional tests assert disabled state, credit/replay/overlap, daily and weekly caps, level/stats/points, linked account, consent/disconnect and cross-account isolation. All test data rolled back; live ledger empty, gate disabled.
+
 ## Remaining, before activation
 - Publish a working privacy contact and implement access/correction/export/deletion/withdrawal process. Review Garmin requirements, provider settings, data minimization, retention and international transfer safeguards. No real Garmin-derived values or credentials should be given to AI tools.
 - Implement provider-authenticated push delivery and permission/deregistration handling, based on the actual app-specific documentation. Do not assume an unsigned JSON push is trusted.
-- Add minimal deduplicated normalized activity records, a deterministic server-side XP ledger, daily step handling without double credit for steps/workouts, and rate/weekly caps consistent with the approved game design. No raw health or route payloads unless specifically required and authorised.
+- Implement daily step handling without double credit for steps/workouts. No raw health or route payloads unless specifically required and authorised. Design for provider corrections/deletions; duplicates currently keep the first accepted version.
 - Implement verified account data deletion with Garmin disconnection, and test the live connection using the owner's authorised Garmin test environment without exposing raw data to development tools.
 - Enable the feature only after these requirements are satisfied. Never display fabricated activity.
 
