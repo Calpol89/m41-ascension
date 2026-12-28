@@ -1,0 +1,17 @@
+# M41 Forge — Alpha 0.40
+
+Applied Supabase migration 20261228190209_m41_forge_economy. The SQL file is a snapshot of the applied migration and depends on the existing M41 database. No existing alpha grant inventory or wallet balances were modified by migration. The 24 appearance-only alpha items retain their existing data; they cannot be upgraded or dismantled in the forge. Twelve new stat-bearing equipment variants reuse existing project artwork.
+
+## Economy
+- Fixed, one-time optional starter supplies: 100 gold and 6 Aether shards per authenticated account, checked by server ledger. No fitness XP, activity or real-money purchases.
+- Recipes: four Common at level 1 (30 gold, 2 shards); three Uncommon at level 3 (65/4); three Rare at level 6 (140/8); two Epic at level 12 (320/18). Higher rarity gear and verified loot sources are planned, not enabled.
+- Upgrade forged items +1 to +10. Gold = 12 × rarity tier × next upgrade level²; shards = rarity tier × next upgrade level. Each upgrade adds one point to the item's highest base bonus (fixed stat ordering breaks ties).
+- Dismantle permanently consumes eligible forged gear, returning one-third of its original recipe gold and shards rounded down (minimum 1 gold). No increased refund for upgrades. No craft/salvage arbitrage. Equipped, locked, bound, non-tradeable and alpha grant gear are protected.
+- Only open CPU practice applies gear stat bonuses; balanced duels, territory matches, practice knockouts and raid previews ignore them. Online base stats and fitness XP are unchanged. These practice battles remain personal simulations, not competitive authority.
+- Recipe catalogue and receipt history are exposed read-only under RLS. Receipt ID is account-scoped and idempotent; wallet row locking serialises transactions, item-level optimistic upgrade check prevents stale actions, and checks enforce ownership, level, sufficient materials, eligibility and one-time claim. Privileged functions live in a dedicated non-exposed schema and check auth.uid(), public wrappers are invoker functions with authenticated-only execution. Direct client wallet, upgrade, insert/delete and equip writes are blocked; equip goes through the server RPC with one item per slot. Item-lock remains a constrained owner column update.
+- No cloud/client campaign, world, raid or practice state can generate rewards. Garmin-linked loot and server-authoritative boss rewards require verified imports and combat validation. Further economy tuning and the final reset policy remain before public launch.
+
+## Validation
+Real Supabase transaction (rolled back) from simulated authenticated context: start claim, same-request replay, repeat claim refused, craft, upgrade, stale upgrade refused, single-slot equip, equipped and locked salvage refused, unlock and salvage, alpha grant salvage refused, wallet arithmetic, different-account receipt isolation, invalid profile denied. Verified 12 recipes, 24 untouched alpha-grant inventory rows, zero actual forge items and receipts, no anonymous forge or direct wallet/equip permission. Security advisor: only pre-existing leaked-password-protection warning.
+
+DOM stub smoke test of eight screens: recipe cards, level gates, upgrade and salvage guard, receipt history, gear-enabled open practice and equalised balanced practice. No full signed-in live visual/device test. Review economy and rare item drop sources before launch.
