@@ -1,0 +1,17 @@
+# M41: Ascension Alpha 0.42 — Shared District Cup
+
+## Player flow
+Home, Arena and World now link to the shared online District Cup. The original simulated CPU league and manual practice knockout remain separate under Practice Cup.
+- Players explicitly opt in using their in-game username and choose Assault, Balanced or Counter tactics.
+- Qualification standings count only wins recorded by the existing server-authoritative reward-contract engine in the current UTC calendar month, including wins before joining. Rift patrol = 10, Iron trial = 20, Veil hunt = 30 seeding points. Ties resolve by wins, then earlier entry, then stable entry ID. A player can enter with zero points.
+- Up to 16 entrants qualify. The server seeds a power-of-two bracket with byes for higher seeds. Two entrants are required for a champion.
+- Registration and loadout updates close at midnight UTC on the first day of the next month. Players can withdraw until the cutoff and explicitly refresh their tactics and equipment snapshot while open.
+- The first visit to a closed season after a one-minute settlement interval resolves the bracket, under a season-row lock. Historical seasons can be selected from the season picker. The match outcomes and winner persist and cannot reroll. There is no scheduled job or real-time duel session.
+- Each matchup uses actual server-stored, eligible equipped gear and attributes captured when the player joined or last updated. The automated duel uses the contract damage formula, stance-dependent action cycles, guards and recovery, and a 24-round ceiling; exact ties are broken with a server coin flip. Final health percentages are shown; exact stats and power remain private.
+- This release awards a persistent championship record/title only, not currency, items or fitness XP. No entry fee or real-money prize. Initial qualification weights, tactical cycles and damage balance may change with alpha playtesting.
+
+## Security and privacy
+The RPC `m41_cup_action` is authenticated-only. The private implementation uses account identity from auth.uid(), season locking, explicit input validation and server-side eligibility. No direct client grants exist on the RLS-enabled tables. The RPC returns only the opted-in aliases, season-scoped entry IDs, scores, rankings and outcomes, and each player's own stance and snapshot timestamp. It never returns account IDs, emails, exact attributes, equipment IDs or raw activity data. Account deletion cascades to entries and clears match references, showing a retired fighter in historical match results. Privacy notice and join confirmation describe the sharing.
+
+## Verification
+Rolled-back fixtures checked two distinct accounts viewing the same board, opt-in, idempotent join, stance update, withdrawal/re-entry, invalid tactics, no direct or anonymous access, and lack of private attribute disclosure. A separate controlled fixture in the same transaction exercised historical seeding from a verified-contract record, three-player bracket with one seeded bye, final result and no reroll. Production contains no fixture accounts or Cup results. JavaScript syntax and mocked screens passed. Live signed-in mobile playtesting, larger-field balance testing, actual Garmin data and shared raid parties are still outstanding. Existing Supabase leaked-password-protection warning remains; private tables intentionally have no permissive RLS policies.
