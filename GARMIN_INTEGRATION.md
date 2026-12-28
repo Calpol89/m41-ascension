@@ -1,4 +1,4 @@
-# M41 Garmin integration — Alpha 0.44
+# M41 Garmin integration — Alpha 0.45
 
 ## Current status
 Garmin Connect Developer Program and the M41 Ascension Starter app were approved by the provider (as confirmed by the owner). Automatic sync remains **disabled**. The OAuth account-linking foundation and callback are deployed; no real Garmin user, activity, token or data has been imported. The owner has confirmed the two correctly named Supabase secrets are present (values not inspected). The owner controls all credentials in their own Supabase dashboard, not in GitHub, ChatGPT or any development tool.
@@ -27,6 +27,13 @@ Garmin Connect Developer Program and the M41 Ascension Starter app were approved
 - Updates total XP, in-level XP, level, three unspent points per level, and category-specific integer stats with fractional carry in one transaction. XP and point balances are server-owned; point allocation and rank evolution are not implemented here. No automatic stamina/health/weight incentives, currency or loot from workouts yet.
 - Self-only history RPC returns up to 20 minimal game records plus today's and this week's XP. Training refresh shows verified history and refreshes online fighter stats; no manual logging. Account export/deletion and activity correction are not yet implemented; do not activate ingestion until these and the privacy contact are ready.
 - Synthetic transactional tests assert disabled state, credit/replay/overlap, daily and weekly caps, level/stats/points, linked account, consent/disconnect and cross-account isolation. All test data rolled back; live ledger empty, gate disabled.
+
+## Alpha 0.45: hybrid builds and personal progression export
+- Self-only authenticated allocation RPC manages an absolute eight-attribute distribution with optimistic revision checking and a locked server-owned point budget. A resend of the same desired distribution is harmless; stale revisions cannot overwrite other devices' changes. Training gains and gear are separate; removing allocated points preserves earned activity stats. No level, XP or free points can be awarded by the browser. Players may redistribute points freely; ongoing fights preserve their original snapshots.
+- Fighter → Manage attributes shows the budget, natural stats, gear, allocated points and a draft preview; save applies the validated distribution online. No fake training events or manual logging. Rank evolution is unchanged.
+- Settings → Data & privacy prepares a locally downloaded JSON export of profile username/creation date, current fighter stats, point distribution, and all retained normalized activity records in pages of 250. It uses an export cutoff timestamp and returns only the signed-in account; it excludes HMAC fingerprints, provider IDs, credentials and raw health payloads. The export is a progression archive, not a full account archive. Concurrent late inserts/deletions can affect offset paging, so review the snapshot strategy once corrections and retention are implemented.
+- Synthetic rollback tests validated allocation, respec, new rewards, replay, over-budget and negative requests, stale revision, two-page export and cross-account isolation. No real Garmin records used.
+- Current signed-in Garmin connection still disabled. Full deletion, correction and a working privacy contact remain required; no claim of complete data-rights compliance.
 
 ## Remaining, before activation
 - Publish a working privacy contact and implement access/correction/export/deletion/withdrawal process. Review Garmin requirements, provider settings, data minimization, retention and international transfer safeguards. No real Garmin-derived values or credentials should be given to AI tools.
