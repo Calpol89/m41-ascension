@@ -33,7 +33,7 @@ const hairTint={black:'#172136',brown:'#6e4939',blonde:'#e6c27c',ginger:'#cb7046
 const outfitTint={starter:'transparent','olive cagoule':'#72844a','black tracksuit':'#29303d','navy hoodie':'#3b619e'};
 const css=[
 '.m41e-art{position:relative;display:block;width:100%;aspect-ratio:2/3;overflow:hidden;isolation:isolate;border-radius:14px;background:#0b0b15;contain:layout paint;--char-col:#7b6aa5;--energy:0;--hair:transparent;--outfit:transparent;--bx:1;--hy:1}',
-'.m41e-scene{position:absolute;inset:0 2%;transform:scale(var(--bx),var(--hy));transform-origin:50% 100%;isolation:isolate;overflow:hidden}',
+'.m41e-scene{position:absolute;inset:6% 6% 3%;transform:scale(var(--bx),var(--hy));transform-origin:50% 100%;isolation:isolate;overflow:hidden}',
 '.m41e-image,.m41e-hair,.m41e-outfit{position:absolute;inset:0;display:block;pointer-events:none}',
 '.m41e-image{background-size:300% 300%;background-repeat:no-repeat;background-position:var(--tile-x) var(--tile-y)}',
 '.m41e-hair{background:var(--hair);mix-blend-mode:color;opacity:.9;mask-image:radial-gradient(ellipse 11% 5.8% at 51% 5.4%,#000 45%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 11% 5.8% at 51% 5.4%,#000 45%,transparent 100%)}',
